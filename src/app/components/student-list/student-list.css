@@ -1,0 +1,14 @@
+.table-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+table {
+  width: 100%;
+}
+
+.active-status {
+  color: green;
+  font-weight: bold;
+}

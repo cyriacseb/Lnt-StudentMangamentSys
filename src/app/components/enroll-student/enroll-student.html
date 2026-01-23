@@ -1,0 +1,30 @@
+<div class="enroll-container">
+  <h2>Enroll New Student</h2>
+  
+  <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()">
+    
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="fullName" placeholder="Ex. John Doe">
+      <mat-error *ngIf="enrollmentForm.get('fullName')?.invalid">Name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Email Address</mat-label>
+      <input matInput formControlName="email" placeholder="Ex. john@example.com">
+      <mat-error *ngIf="enrollmentForm.get('email')?.invalid">Valid email is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Select Course</mat-label>
+      <mat-select formControlName="courseId">
+        <mat-option value="101">Intro to Angular</mat-option>
+        <mat-option value="102">TypeScript Mastery</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="enrollmentForm.invalid">
+      Enroll Student
+    </button>
+  </form>
+</div>
